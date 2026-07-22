@@ -1,5 +1,5 @@
 const HR = require("../models/HR");
-const bcrypt = require("bcryptjs"); // Ensure bcryptjs is installed
+const bcrypt = require("bcrypt"); // Ensure bcryptjs is installed
 const sendEmail = require("../utils/sendEmail"); // Adjust path if needed
 
 exports.addHR = async (req, res) => {
