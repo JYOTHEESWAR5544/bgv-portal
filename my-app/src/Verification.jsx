@@ -28,7 +28,7 @@ function Verification() {
 
     try {
       await axios.post(
-        "http://localhost:5000/api/candidates/add",
+        "https://bgv-portal.onrender.com/api/candidates/add",
         formData
       );
 

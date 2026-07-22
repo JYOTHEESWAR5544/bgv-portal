@@ -61,7 +61,7 @@ function Candidate() {
       });
 
       await axios.put(
-        `http://localhost:5000/api/candidates/update/${formData.candidateId}`,
+        `https://bgv-portal.onrender.com/api/candidates/update/${formData.candidateId}`,
         data,
         {
           headers: {

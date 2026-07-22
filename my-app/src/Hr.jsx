@@ -19,7 +19,7 @@ function Hr() {
   const fetchCandidate = useCallback(async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/candidates/${candidateId}`
+        `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
       );
 
       setCandidate(res.data.data);
@@ -48,7 +48,7 @@ function Hr() {
   const submitReview = async () => {
     try {
       await axios.put(
-        `http://localhost:5000/api/candidates/review/${candidateId}`,
+        `https://bgv-portal.onrender.com/api/candidates/review/${candidateId}`,
         {
           bgvStatus: review.bgvStatus,
           remarks: review.remarks,
@@ -180,7 +180,7 @@ function Hr() {
   };
 
   if (!candidate) {
-    return <h2>Loading Candidate Details...</h2>; // Fixed tag here
+    return <h2>Loading Candidate Details...</h2>;
   }
 
   return (
@@ -227,7 +227,7 @@ function Hr() {
               <td>
                 {candidate.aadhaar && (
                   <a
-                    href={`http://localhost:5000/uploads/${candidate.aadhaar}`}
+                    href={`https://bgv-portal.onrender.com/uploads/${candidate.aadhaar}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -243,7 +243,7 @@ function Hr() {
               <td>
                 {candidate.pan && (
                   <a
-                    href={`http://localhost:5000/uploads/${candidate.pan}`}
+                    href={`https://bgv-portal.onrender.com/uploads/${candidate.pan}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -263,7 +263,7 @@ function Hr() {
               <td>
                 {candidate.degreeCertificate && (
                   <a
-                    href={`http://localhost:5000/uploads/${candidate.degreeCertificate}`}
+                    href={`https://bgv-portal.onrender.com/uploads/${candidate.degreeCertificate}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -279,7 +279,7 @@ function Hr() {
               <td>
                 {candidate.resume && (
                   <a
-                    href={`http://localhost:5000/uploads/${candidate.resume}`}
+                    href={`https://bgv-portal.onrender.com/uploads/${candidate.resume}`}
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -299,7 +299,7 @@ function Hr() {
               <td>
                 {candidate.experienceLetter && (
                   <a
-                    href={`http://localhost:5000/uploads/${candidate.experienceLetter}`}
+                    href={`https://bgv-portal.onrender.com/uploads/${candidate.experienceLetter}`}
                     target="_blank"
                     rel="noreferrer"
                   >

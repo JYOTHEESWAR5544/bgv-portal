@@ -20,7 +20,7 @@ function CandidateStatus() {
 
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/candidates/${id}`
+        `https://bgv-portal.onrender.com/api/candidates/${id}`
       );
 
       setCandidate(res.data.data);
@@ -33,7 +33,6 @@ function CandidateStatus() {
     }
   };
 
-  
   const logout = () => {
     navigate("/");
   };
@@ -119,8 +118,6 @@ function CandidateStatus() {
         )}
 
         <div className="status-buttons">
-         
-
           <button
             className="logout-btn"
             onClick={logout}

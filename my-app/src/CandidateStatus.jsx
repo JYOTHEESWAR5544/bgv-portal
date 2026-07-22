@@ -19,7 +19,7 @@ function CandidateStatus() {
 
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/candidates/${id}`
+        `https://bgv-portal.onrender.com/api/candidates/${id}`
       );
 
       setCandidate(res.data.data);

@@ -22,7 +22,7 @@ function HRManagement() {
 
   const fetchHRs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/hr");
+      const res = await axios.get("https://bgv-portal.onrender.com/api/hr");
       setHrs(res.data.hrs || []);
     } catch (err) {
       console.error("Error fetching HRs:", err);
@@ -42,12 +42,12 @@ function HRManagement() {
     try {
       if (editingId) {
         await axios.put(
-          `http://localhost:5000/api/hr/${editingId}`,
+          `https://bgv-portal.onrender.com/api/hr/${editingId}`,
           form
         );
         alert("HR Updated Successfully");
       } else {
-        await axios.post("http://localhost:5000/api/hr", form);
+        await axios.post("https://bgv-portal.onrender.com/api/hr", form);
         alert("HR Added Successfully");
       }
 
@@ -78,7 +78,7 @@ function HRManagement() {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/hr/${id}`);
+      await axios.delete(`https://bgv-portal.onrender.com/api/hr/${id}`);
       alert("HR Deleted Successfully");
       fetchHRs();
     } catch (err) {

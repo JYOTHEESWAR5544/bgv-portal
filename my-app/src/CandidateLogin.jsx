@@ -26,7 +26,7 @@ function CandidateLogin() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/candidates/login",
+        "https://bgv-portal.onrender.com/api/candidates/login",
         loginData
       );
 

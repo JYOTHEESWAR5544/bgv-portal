@@ -18,7 +18,7 @@ function AdminDashboard() {
   const fetchStats = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/admin/dashboard"
+        "https://bgv-portal.onrender.com/api/admin/dashboard"
       );
 
       setStats(res.data);
@@ -64,8 +64,8 @@ function AdminDashboard() {
           </button>
 
           <button onClick={() => navigate("/admin-analytics")}>
-  📊 Analytics
-</button>
+            📊 Analytics
+          </button>
 
           <button
             className="sidebar-logout"

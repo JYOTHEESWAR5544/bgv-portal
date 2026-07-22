@@ -19,7 +19,7 @@ function EditCandidate() {
   const fetchCandidate = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5000/api/candidates/${candidateId}`
+        `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
       );
 
       const data = res.data.data;
@@ -51,7 +51,7 @@ function EditCandidate() {
   const updateCandidate = async () => {
     try {
       const res = await axios.put(
-        `http://localhost:5000/api/candidates/update/${candidateId}`,
+        `https://bgv-portal.onrender.com/api/candidates/update/${candidateId}`,
         candidate
       );
 

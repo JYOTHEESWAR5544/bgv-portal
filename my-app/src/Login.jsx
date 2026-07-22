@@ -24,7 +24,7 @@ function Login() {
     // 1. Try Admin Login
     try {
       const adminRes = await axios.post(
-        "http://localhost:5000/api/admin/login",
+       "https://bgv-portal.onrender.com/api/admin/login",
         user
       );
         
@@ -41,7 +41,7 @@ function Login() {
     // 2. Try HR Login
     try {
       const hrRes = await axios.post(
-        "http://localhost:5000/api/hr/login",
+        "https://bgv-portal.onrender.com/api/hr/login",
         user
       );
 

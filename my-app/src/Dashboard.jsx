@@ -14,7 +14,7 @@ function Dashboard() {
 
   const fetchCandidates = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/candidates");
+      const res = await axios.get("https://bgv-portal.onrender.com/api/candidates");
       setCandidates(res.data.data);
     } catch (error) {
       console.error("Error fetching candidates:", error);
