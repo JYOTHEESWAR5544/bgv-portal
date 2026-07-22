@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -16,7 +16,7 @@ function EditCandidate() {
 
   const [candidate, setCandidate] = useState(initialCandidate);
 
-  const fetchCandidate = async () => {
+  const fetchCandidate = useCallback(async () => {
     try {
       const res = await axios.get(
         `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
@@ -35,11 +35,11 @@ function EditCandidate() {
       console.error("Fetch Candidate Error:", error);
       alert("Candidate Not Found");
     }
-  };
+  }, [candidateId]);
 
   useEffect(() => {
     fetchCandidate();
-  }, []);
+  }, [fetchCandidate]);
 
   const handleChange = (e) => {
     setCandidate({
@@ -75,7 +75,6 @@ function EditCandidate() {
         <div className="form-row">
           <div className="form-group">
             <label>Full Name</label>
-
             <input
               type="text"
               name="fullName"
@@ -86,7 +85,6 @@ function EditCandidate() {
 
           <div className="form-group">
             <label>Email</label>
-
             <input
               type="email"
               name="email"
@@ -99,7 +97,6 @@ function EditCandidate() {
         <div className="form-row">
           <div className="form-group">
             <label>Phone</label>
-
             <input
               type="text"
               name="phone"
@@ -110,7 +107,6 @@ function EditCandidate() {
 
           <div className="form-group">
             <label>Company</label>
-
             <input
               type="text"
               name="company"
@@ -122,7 +118,6 @@ function EditCandidate() {
 
         <div className="form-group">
           <label>Designation</label>
-
           <input
             type="text"
             name="designation"
