@@ -23,6 +23,30 @@ const generatePassword = () => {
 // =============================
 const addCandidate = async (req, res) => {
   try {
+    // Check duplicate Candidate ID
+    const existingCandidateId = await Candidate.findOne({
+      candidateId: req.body.candidateId,
+    });
+
+    if (existingCandidateId) {
+      return res.status(400).json({
+        success: false,
+        message: "Candidate ID already exists",
+      });
+    }
+
+    // Check duplicate Email
+    const existingEmail = await Candidate.findOne({
+      email: req.body.email,
+    });
+
+    if (existingEmail) {
+      return res.status(400).json({
+        success: false,
+        message: "Candidate Email already exists",
+      });
+    }
+
     const plainPassword = generatePassword();
     const hashedPassword = await bcrypt.hash(plainPassword, 10);
 
@@ -36,7 +60,18 @@ const addCandidate = async (req, res) => {
     await sendEmail(
       candidate.email,
       "Background Verification Request",
-      `Hello ${candidate.fullName},\n\nYour Background Verification has been initiated.\n\nCandidate ID : ${candidate.candidateId}\nTemporary Password : ${plainPassword}\n\nPlease login using the link below:\nhttp://localhost:3000/candidate-login\n\nRegards,\nHR Team`
+      `Hello ${candidate.fullName},
+
+Your Background Verification has been initiated.
+
+Candidate ID : ${candidate.candidateId}
+Temporary Password : ${plainPassword}
+
+Please login using the link below:
+https://bgv-portal-five.vercel.app/candidate-login
+
+Regards,
+HR Team`
     );
 
     res.status(201).json({
@@ -50,7 +85,7 @@ const addCandidate = async (req, res) => {
 };
 
 // =============================
-// Get All Candidates (Fixed: Removed .limit(5))
+// Get All Candidates
 // =============================
 const getAllCandidates = async (req, res) => {
   try {
@@ -144,28 +179,6 @@ const reviewCandidate = async (req, res) => {
       });
     }
 
-    await sendEmail(
-      candidate.email,
-      "Background Verification Status Updated",
-      `Hello ${candidate.fullName},
-
-Your Background Verification has been updated.
-
-Status: ${candidate.bgvStatus}
-Remarks: ${candidate.remarks || "No Remarks"}
-
-Candidate ID: ${candidate.candidateId}
-
-Login here:
-http://localhost:3000/candidate-login
-
-Or check your status:
-http://localhost:3000/status
-
-Regards,
-HR Team`
-    );
-
     res.status(200).json({
       success: true,
       message: "Review Submitted Successfully",
@@ -178,6 +191,7 @@ HR Team`
     });
   }
 };
+
 // =============================
 // Delete Candidate
 // =============================
@@ -206,6 +220,7 @@ const deleteCandidate = async (req, res) => {
     });
   }
 };
+
 // =============================
 // Candidate Login
 // =============================

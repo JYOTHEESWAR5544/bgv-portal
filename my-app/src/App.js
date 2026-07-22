@@ -21,41 +21,69 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
 
+        {/* Login Routes */}
+        <Route path="/" element={<Login />} />
+        <Route path="/admin-login" element={<Login />} />
+
+        {/* Dashboard */}
         <Route path="/dashboard" element={<Dashboard />} />
 
+        {/* Verification */}
         <Route path="/verification" element={<Verification />} />
         <Route
           path="/verification/:candidateId"
           element={<Verification />}
         />
 
+        {/* Candidate */}
         <Route path="/candidate" element={<Candidate />} />
-
         <Route path="/candidate-login" element={<CandidateLogin />} />
-
         <Route path="/candidate-status" element={<CandidateStatus />} />
 
-        <Route path="/edit/:candidateId" element={<EditCandidate />} />
+        {/* Candidate Edit */}
+        <Route
+          path="/edit/:candidateId"
+          element={<EditCandidate />}
+        />
 
+        {/* Candidate Details */}
         <Route path="/details" element={<Details />} />
 
+        {/* HR Review */}
         <Route path="/hr/:candidateId" element={<Hr />} />
 
+        {/* Status */}
         <Route path="/status" element={<Status />} />
 
+        {/* Navbar */}
         <Route path="/navbar" element={<Navbars />} />
 
+        {/* Analytics */}
         <Route path="/analytics" element={<Analytics />} />
+        <Route
+          path="/admin-analytics"
+          element={<AdminAnalytics />}
+        />
 
-        <Route path="/project-space" element={<ProjectSpace />} />
+        {/* Project */}
+        <Route
+          path="/project-space"
+          element={<ProjectSpace />}
+        />
 
-        <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        {/* Admin */}
+        <Route
+          path="/admin-dashboard"
+          element={<AdminDashboard />}
+        />
 
-        <Route path="/admin-analytics" element={<AdminAnalytics />} />
+        {/* HR Management */}
+        <Route
+          path="/hr-management"
+          element={<HRManagement />}
+        />
 
-        <Route path="/hr-management" element={<HRManagement />} />
       </Routes>
     </BrowserRouter>
   );

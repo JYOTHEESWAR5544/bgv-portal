@@ -27,7 +27,7 @@ exports.addHR = async (req, res) => {
       experience,
     });
 
-    const loginLink = "http://localhost:3000/hr-login";
+    const loginLink = "https://bgv-portal-five.vercel.app/hr-login";;
 
     const subject = "Welcome to BMS | Connectors Tech";
 
