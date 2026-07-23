@@ -64,11 +64,19 @@ exports.addHR = async (req, res) => {
 
     console.log("HR Saved Successfully.");
 
-    // Send Email
-    try {
-      const subject = "Welcome to BGV Portal";
+    // Respond immediately — don't make the request wait on the email server.
+    // This is what closes the race-condition window that caused duplicate
+    // submits to see stale "already exists" errors.
+    res.status(201).json({
+      success: true,
+      message: "HR Added Successfully.",
+      hr,
+    });
 
-      const text = `
+    // Send Email in the background (fire-and-forget, after response is sent)
+    const subject = "Welcome to BGV Portal";
+
+    const text = `
 Hello ${name},
 
 Your HR Account has been created successfully.
@@ -83,7 +91,7 @@ Regards,
 BGV Team
 `;
 
-      const html = `
+    const html = `
 <h2>Welcome to BGV Portal</h2>
 
 <p>Hello <b>${name}</b>,</p>
@@ -112,23 +120,15 @@ BGV Team
 <p>Regards,<br>BGV Team</p>
 `;
 
-      const emailSent = await sendEmail(email, subject, text, html);
+    sendEmail(email, subject, text, html)
+      .then((emailSent) => {
+        console.log(emailSent ? "Email Sent Successfully." : "Email Sending Failed.");
+      })
+      .catch((emailError) => {
+        console.error("Email Error:", emailError);
+      });
 
-      if (emailSent) {
-        console.log("Email Sent Successfully.");
-      } else {
-        console.log("Email Sending Failed.");
-      }
-
-    } catch (emailError) {
-      console.error("Email Error:", emailError);
-    }
-
-    return res.status(201).json({
-      success: true,
-      message: "HR Added Successfully.",
-      hr,
-    });
+    return;
 
   } catch (error) {
 

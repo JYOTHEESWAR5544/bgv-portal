@@ -17,6 +17,7 @@ function HRManagement() {
   const [search, setSearch] = useState("");
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(INITIAL_FORM_STATE);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     fetchHRs();
@@ -41,6 +42,9 @@ function HRManagement() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (submitting) return; // block double-submit while a request is in flight
+    setSubmitting(true);
+
     try {
       if (editingId) {
         await axios.put(`${API_BASE_URL}/${editingId}`, form);
@@ -54,6 +58,8 @@ function HRManagement() {
       fetchHRs();
     } catch (err) {
       alert(err.response?.data?.message || "Error saving HR data");
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -164,8 +170,8 @@ function HRManagement() {
           required
         />
 
-        <button className="add-hr-btn" type="submit">
-          {editingId ? "Update HR" : "Add HR"}
+        <button className="add-hr-btn" type="submit" disabled={submitting}>
+          {submitting ? "Saving..." : editingId ? "Update HR" : "Add HR"}
         </button>
 
         {editingId && (
@@ -173,6 +179,7 @@ function HRManagement() {
             type="button"
             className="cancel-btn"
             onClick={resetForm}
+            disabled={submitting}
           >
             Cancel
           </button>
