@@ -20,9 +20,9 @@ function AdminAnalytics() {
 
   const fetchAnalytics = async () => {
     try {
-      const res = await axios.get(
-        "https://bgv-portal.onrender.com/api/admin/dashboard"
-      );
+  const res = await axios.get(
+  "https://bgv-portal.onrender.com/api/admin/dashboard"
+);
 
       setStats(res.data);
     } catch (err) {

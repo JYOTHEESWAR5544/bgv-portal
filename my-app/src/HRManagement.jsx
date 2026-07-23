@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const API_BASE_URL = "https://bgv-portal.onrender.com/api/hr";
+
 const INITIAL_FORM_STATE = {
   name: "",
   email: "",
@@ -22,7 +24,7 @@ function HRManagement() {
 
   const fetchHRs = async () => {
     try {
-      const res = await axios.get("https://bgv-portal.onrender.com/api/hr");
+      const res = await axios.get(API_BASE_URL);
       setHrs(res.data.hrs || []);
     } catch (err) {
       console.error("Error fetching HRs:", err);
@@ -41,13 +43,10 @@ function HRManagement() {
 
     try {
       if (editingId) {
-        await axios.put(
-          `https://bgv-portal.onrender.com/api/hr/${editingId}`,
-          form
-        );
+        await axios.put(`${API_BASE_URL}/${editingId}`, form);
         alert("HR Updated Successfully");
       } else {
-        await axios.post("https://bgv-portal.onrender.com/api/hr", form);
+        await axios.post(API_BASE_URL, form);
         alert("HR Added Successfully");
       }
 
@@ -78,11 +77,11 @@ function HRManagement() {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`https://bgv-portal.onrender.com/api/hr/${id}`);
+      await axios.delete(`${API_BASE_URL}/${id}`);
       alert("HR Deleted Successfully");
       fetchHRs();
     } catch (err) {
-      alert("Delete Failed");
+      alert(err.response?.data?.message || "Delete Failed");
     }
   };
 

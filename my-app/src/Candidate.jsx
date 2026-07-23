@@ -60,15 +60,15 @@ function Candidate() {
         }
       });
 
-      await axios.put(
-        `https://bgv-portal.onrender.com/api/candidates/update/${formData.candidateId}`,
-        data,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        }
-      );
+  await axios.put(
+  `https://bgv-portal.onrender.com/api/candidates/update/${formData.candidateId}`,
+  data,
+  {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  }
+);
 
       // ✅ Trigger success toast on successful submission
       toast.success("Verification details submitted successfully!");

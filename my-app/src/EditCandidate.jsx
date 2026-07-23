@@ -19,8 +19,8 @@ function EditCandidate() {
   const fetchCandidate = useCallback(async () => {
     try {
       const res = await axios.get(
-        `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
-      );
+  `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
+);
 
       const data = res.data.data;
 
@@ -51,9 +51,9 @@ function EditCandidate() {
   const updateCandidate = async () => {
     try {
       const res = await axios.put(
-        `https://bgv-portal.onrender.com/api/candidates/update/${candidateId}`,
-        candidate
-      );
+  `https://bgv-portal.onrender.com/api/candidates/update/${candidateId}`,
+  candidate
+);
 
       alert(res.data.message);
       navigate("/details");

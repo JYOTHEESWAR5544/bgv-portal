@@ -9,7 +9,9 @@ function Details() {
 
   const fetchCandidates = async () => {
     try {
-      const res = await axios.get("https://bgv-portal.onrender.com/api/candidates");
+    const res = await axios.get(
+  "https://bgv-portal.onrender.com/api/candidates"
+);
       setCandidates(res.data.data);
     } catch (error) {
       console.error("Error fetching candidates:", error);
@@ -41,9 +43,8 @@ function Details() {
 
     try {
       const res = await axios.delete(
-        `https://bgv-portal.onrender.com/api/candidates/delete/${candidateId}`
-      );
-
+  `https://bgv-portal.onrender.com/api/candidates/delete/${candidateId}`
+);
       alert(res.data.message);
       fetchCandidates();
     } catch (error) {

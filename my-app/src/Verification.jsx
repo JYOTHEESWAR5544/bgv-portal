@@ -28,9 +28,9 @@ function Verification() {
 
     try {
       await axios.post(
-        "https://bgv-portal.onrender.com/api/candidates/add",
-        formData
-      );
+  "https://bgv-portal.onrender.com/api/candidates/add",
+  formData
+);
 
       // ✅ Replaced alert with success toast
       toast.success("Candidate Added Successfully");

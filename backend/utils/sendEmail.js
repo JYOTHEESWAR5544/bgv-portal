@@ -8,10 +8,23 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// Verify transporter when server starts
+transporter.verify((error, success) => {
+  if (error) {
+    console.error("❌ Mail Configuration Error:");
+    console.error(error);
+  } else {
+    console.log("✅ Mail Server is Ready");
+  }
+});
+
 const sendEmail = async (to, subject, text, html) => {
   try {
+    console.log("=================================");
+    console.log("Sending Email To :", to);
+
     const mailOptions = {
-      from: `"BMS | Connectors Tech" <${process.env.EMAIL_USER}>`,
+      from: `"BGV Portal" <${process.env.EMAIL_USER}>`,
       to,
       subject,
       text,
@@ -19,11 +32,16 @@ const sendEmail = async (to, subject, text, html) => {
     };
 
     const info = await transporter.sendMail(mailOptions);
-    console.log("✅ Email Sent Successfully:", info.response);
-    return true; // Return true so controller knows it succeeded
+
+    console.log("✅ Email Sent Successfully");
+    console.log(info.response);
+
+    return true;
   } catch (error) {
-    console.error("❌ Email Error:", error.message);
-    return false; // Return false instead of crashing caller
+    console.error("❌ Email Sending Failed");
+    console.error(error);
+
+    return false;
   }
 };
 

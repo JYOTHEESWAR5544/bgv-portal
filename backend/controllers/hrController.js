@@ -1,11 +1,14 @@
 const HR = require("../models/HR");
-const bcrypt = require("bcrypt"); // Ensure bcryptjs is installed
-const sendEmail = require("../utils/sendEmail"); // Adjust path if needed
+const bcrypt = require("bcrypt");
+const sendEmail = require("../utils/sendEmail");
 
+// =============================
+// Add New HR
+// =============================
 exports.addHR = async (req, res) => {
   try {
-    console.log("STEP 1 - Request received");
-    console.log(req.body);
+    console.log("========== ADD HR START ==========");
+    console.log("Request Body:", req.body);
 
     const { name, email, password, phone, department, experience } = req.body;
 
@@ -13,35 +16,41 @@ exports.addHR = async (req, res) => {
     if (!name || !email || !password || !phone) {
       return res.status(400).json({
         success: false,
-        message: "Please fill in all required fields",
+        message: "Please fill all required fields.",
       });
     }
 
-    // Check if email already exists
+    // Check Duplicate Email
     const existingHR = await HR.findOne({ email });
+
     if (existingHR) {
       return res.status(400).json({
         success: false,
-        message: "An HR with this email already exists",
+        message: "HR with this email already exists.",
       });
     }
 
-    console.log("STEP 2 - Generating Auto HR ID");
-    const lastHR = await HR.findOne().sort({ _id: -1 });
+    // Generate HR ID
+    const lastHR = await HR.findOne().sort({ createdAt: -1 });
 
     let hrId = "HR001";
+
     if (lastHR && lastHR.hrId) {
-      const lastNumber = parseInt(lastHR.hrId.replace("HR", ""), 10);
-      if (!isNaN(lastNumber)) {
-        hrId = `HR${String(lastNumber + 1).padStart(3, "0")}`;
+      const number = parseInt(lastHR.hrId.replace("HR", ""));
+
+      if (!isNaN(number)) {
+        hrId = "HR" + String(number + 1).padStart(3, "0");
       }
     }
 
-    console.log("STEP 3 - Hashing Password & Creating HR");
+    console.log("Generated HR ID:", hrId);
+
+    // Hash Password
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const hr = await HR.create({
+    // Save HR
+    const hr = new HR({
       hrId,
       name,
       email,
@@ -51,35 +60,264 @@ exports.addHR = async (req, res) => {
       experience: experience || "Fresher",
     });
 
-    console.log("STEP 4 - HR Saved:", hr.email);
+    await hr.save();
 
-    // STEP 5 - Send Email safely
+    console.log("HR Saved Successfully.");
+
+    // Send Email
     try {
-      console.log("STEP 5 - Sending Welcome Email");
-      const subject = "Welcome to the BGV Portal - HR Account Created";
-      const text = `Hello ${name},\n\nYour HR account has been created successfully.\n\nHR ID: ${hrId}\nEmail: ${email}\nPassword: ${password}\n\nPlease log in to update your credentials.`;
-      const html = `
-        <h3>Welcome ${name},</h3>
-        <p>Your HR account has been created on the BGV Portal.</p>
-        <ul>
-          <li><strong>HR ID:</strong> ${hrId}</li>
-          <li><strong>Email:</strong> ${email}</li>
-          <li><strong>Password:</strong> ${password}</li>
-        </ul>
-        <p>Please log in and change your password.</p>
-      `;
+      const subject = "Welcome to BGV Portal";
 
-      await sendEmail(email, subject, text, html);
-      console.log("STEP 6 - Email Sent Successfully");
+      const text = `
+Hello ${name},
+
+Your HR Account has been created successfully.
+
+HR ID : ${hrId}
+Email : ${email}
+Password : ${password}
+
+Please login using the above credentials.
+
+Regards,
+BGV Team
+`;
+
+      const html = `
+<h2>Welcome to BGV Portal</h2>
+
+<p>Hello <b>${name}</b>,</p>
+
+<p>Your HR account has been created successfully.</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+<tr>
+<td><b>HR ID</b></td>
+<td>${hrId}</td>
+</tr>
+
+<tr>
+<td><b>Email</b></td>
+<td>${email}</td>
+</tr>
+
+<tr>
+<td><b>Password</b></td>
+<td>${password}</td>
+</tr>
+</table>
+
+<p>Please login and change your password after your first login.</p>
+
+<p>Regards,<br>BGV Team</p>
+`;
+
+      const emailSent = await sendEmail(email, subject, text, html);
+
+      if (emailSent) {
+        console.log("Email Sent Successfully.");
+      } else {
+        console.log("Email Sending Failed.");
+      }
+
     } catch (emailError) {
-      // Don't crash the whole API if only the email fails to deliver
-      console.error("STEP 6 FAILED - Email sending error:", emailError.message);
+      console.error("Email Error:", emailError);
     }
 
-    // Return response
     return res.status(201).json({
       success: true,
-      message: "HR added successfully",
+      message: "HR Added Successfully.",
+      hr,
+    });
+
+  } catch (error) {
+
+    console.error("ADD HR ERROR:", error);
+
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern)[0];
+
+      return res.status(400).json({
+        success: false,
+        message: `${field} already exists.`,
+      });
+    }
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+// =============================
+// Get All HRs
+// =============================
+exports.getAllHRs = async (req, res) => {
+  try {
+    console.log("========== GET ALL HRS ==========");
+
+    const hrs = await HR.find()
+      .select("-password")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: hrs.length,
+      hrs,
+    });
+
+  } catch (error) {
+    console.error("GET ALL HR ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// =============================
+// Get Single HR By ID
+// =============================
+exports.getHRById = async (req, res) => {
+  try {
+    console.log("========== GET HR BY ID ==========");
+
+    const hr = await HR.findById(req.params.id).select("-password");
+
+    if (!hr) {
+      return res.status(404).json({
+        success: false,
+        message: "HR not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      hr,
+    });
+
+  } catch (error) {
+    console.error("GET HR BY ID ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+// =============================
+// Update HR
+// =============================
+exports.updateHR = async (req, res) => {
+  try {
+    console.log("========== UPDATE HR ==========");
+
+    const { name, phone, department, experience, status } = req.body;
+
+    const hr = await HR.findById(req.params.id);
+
+    if (!hr) {
+      return res.status(404).json({
+        success: false,
+        message: "HR not found.",
+      });
+    }
+
+    hr.name = name || hr.name;
+    hr.phone = phone || hr.phone;
+    hr.department = department || hr.department;
+    hr.experience = experience || hr.experience;
+    hr.status = status || hr.status;
+
+    await hr.save();
+
+    return res.status(200).json({
+      success: true,
+      message: "HR updated successfully.",
+      hr,
+    });
+
+  } catch (error) {
+    console.error("UPDATE HR ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// =============================
+// Delete HR
+// =============================
+exports.deleteHR = async (req, res) => {
+  try {
+    console.log("========== DELETE HR ==========");
+
+    const hr = await HR.findById(req.params.id);
+
+    if (!hr) {
+      return res.status(404).json({
+        success: false,
+        message: "HR not found.",
+      });
+    }
+
+    await HR.findByIdAndDelete(req.params.id);
+
+    return res.status(200).json({
+      success: true,
+      message: "HR deleted successfully.",
+    });
+
+  } catch (error) {
+    console.error("DELETE HR ERROR:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
+
+// =============================
+// HR Login
+// =============================
+exports.loginHR = async (req, res) => {
+  try {
+    console.log("========== HR LOGIN ==========");
+
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Email and Password are required.",
+      });
+    }
+
+    const hr = await HR.findOne({ email });
+
+    if (!hr) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Email or Password.",
+      });
+    }
+
+    const isMatch = await bcrypt.compare(password, hr.password);
+
+    if (!isMatch) {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid Email or Password.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Login Successful.",
       hr: {
         _id: hr._id,
         hrId: hr.hrId,
@@ -93,12 +331,11 @@ exports.addHR = async (req, res) => {
     });
 
   } catch (error) {
-    console.log("ERROR OCCURRED IN ADD HR");
-    console.error(error);
+    console.error("LOGIN HR ERROR:", error);
 
     return res.status(500).json({
       success: false,
-      message: error.message || "Internal Server Error",
+      message: error.message,
     });
   }
 };

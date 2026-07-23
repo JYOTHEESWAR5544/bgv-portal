@@ -19,9 +19,8 @@ function CandidateStatus() {
     }
 
     try {
-      const res = await axios.get(
-        `https://bgv-portal.onrender.com/api/candidates/${id}`
-      );
+      const res = await axios.get(`https://bgv-portal.onrender.com/api/candidates/${id}`);
+      
 
       setCandidate(res.data.data);
       // ✅ Added success toast on successful fetch

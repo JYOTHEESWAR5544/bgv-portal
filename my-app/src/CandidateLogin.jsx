@@ -26,9 +26,9 @@ function CandidateLogin() {
 
     try {
       const res = await axios.post(
-        "https://bgv-portal.onrender.com/api/candidates/login",
-        loginData
-      );
+  "https://bgv-portal.onrender.com/api/candidates/login",
+  loginData
+);
 
       toast.success(res.data.message || "Login successful!");
 

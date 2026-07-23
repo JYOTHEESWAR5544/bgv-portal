@@ -23,10 +23,10 @@ function Login() {
 
     // 1. Try Admin Login
     try {
-      const adminRes = await axios.post(
-       "https://bgv-portal.onrender.com/api/admin/login",
-        user
-      );
+     const adminRes = await axios.post(
+  "https://bgv-portal.onrender.com/api/admin/login",
+  user
+);
         
       toast.success(adminRes.data.message || "Admin login successful!");
 
@@ -41,9 +41,9 @@ function Login() {
     // 2. Try HR Login
     try {
       const hrRes = await axios.post(
-        "https://bgv-portal.onrender.com/api/hr/login",
-        user
-      );
+  "https://bgv-portal.onrender.com/api/hr/login",
+  user
+);
 
       toast.success(hrRes.data.message || "HR login successful!");
 

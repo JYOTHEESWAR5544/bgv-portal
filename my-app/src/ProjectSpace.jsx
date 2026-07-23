@@ -65,7 +65,7 @@ function ProjectSpace() {
         skills: projectData.skills ? projectData.skills.split(",").map((skill) => skill.trim()) : [],
       };
 
-      await axios.post("https://bgv-portal.onrender.com/api/projects", data);
+     await axios.post("https://bgv-portal.onrender.com/api/projects", data);
       
       // ✅ Swapped alert with success toast
       toast.success("Project Created Successfully");
@@ -107,7 +107,7 @@ function ProjectSpace() {
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`https://bgv-portal.onrender.com/api/projects/${id}`);
+    await axios.delete(`https://bgv-portal.onrender.com/api/projects/${id}`);
       // ✅ Swapped alert with success toast
       toast.success("Project Deleted Successfully");
       fetchProjects();

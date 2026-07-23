@@ -11,7 +11,6 @@ const {
   loginHR,
 } = require("../controllers/hrController");
 
-
 router.post("/login", loginHR);
 
 // Add HR

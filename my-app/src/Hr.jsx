@@ -19,8 +19,8 @@ function Hr() {
   const fetchCandidate = useCallback(async () => {
     try {
       const res = await axios.get(
-        `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
-      );
+  `https://bgv-portal.onrender.com/api/candidates/${candidateId}`
+);
 
       setCandidate(res.data.data);
 
@@ -48,7 +48,7 @@ function Hr() {
   const submitReview = async () => {
     try {
       await axios.put(
-        `https://bgv-portal.onrender.com/api/candidates/review/${candidateId}`,
+  `https://bgv-portal.onrender.com/api/candidates/review/${candidateId}`,
         {
           bgvStatus: review.bgvStatus,
           remarks: review.remarks,
@@ -227,7 +227,7 @@ function Hr() {
               <td>
                 {candidate.aadhaar && (
                   <a
-                    href={`https://bgv-portal.onrender.com/uploads/${candidate.aadhaar}`}
+                 href={`https://bgv-portal.onrender.com/uploads/${candidate.aadhaar}`}
                     target="_blank"
                     rel="noreferrer"
                   >
