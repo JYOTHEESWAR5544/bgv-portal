@@ -1,5 +1,5 @@
 const HR = require("../models/HR");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const sendEmail = require("../utils/sendEmail");
 
 // =============================
