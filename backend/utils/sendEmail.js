@@ -1,14 +1,20 @@
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  requireTLS: true,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
+  connectionTimeout: 30000,
+  greetingTimeout: 30000,
+  socketTimeout: 30000,
 });
 
-// Verify transporter when server starts
+// Verify transporter
 transporter.verify((error, success) => {
   if (error) {
     console.error("❌ Mail Configuration Error:");
@@ -17,32 +23,3 @@ transporter.verify((error, success) => {
     console.log("✅ Mail Server is Ready");
   }
 });
-
-const sendEmail = async (to, subject, text, html) => {
-  try {
-    console.log("=================================");
-    console.log("Sending Email To :", to);
-
-    const mailOptions = {
-      from: `"BGV Portal" <${process.env.EMAIL_USER}>`,
-      to,
-      subject,
-      text,
-      html,
-    };
-
-    const info = await transporter.sendMail(mailOptions);
-
-    console.log("✅ Email Sent Successfully");
-    console.log(info.response);
-
-    return true;
-  } catch (error) {
-    console.error("❌ Email Sending Failed");
-    console.error(error);
-
-    return false;
-  }
-};
-
-module.exports = sendEmail;
