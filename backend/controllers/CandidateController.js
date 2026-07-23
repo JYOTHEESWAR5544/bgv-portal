@@ -1,4 +1,4 @@
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const Candidate = require("../models/Candidate");
 const sendEmail = require("../utils/sendEmail");
 
