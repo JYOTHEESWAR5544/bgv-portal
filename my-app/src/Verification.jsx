@@ -16,6 +16,8 @@ function Verification() {
     joiningDate: "",
   });
 
+  const [submitting, setSubmitting] = useState(false);
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -25,6 +27,9 @@ function Verification() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (submitting) return; // block double-click / double-submit while request is in flight
+    setSubmitting(true);
 
     try {
       await axios.post(
@@ -49,6 +54,8 @@ function Verification() {
       } else {
         toast.error(err.message || "Network Error");
       }
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -186,8 +193,9 @@ function Verification() {
             <button
               type="submit"
               className="verification-submit-btn"
+              disabled={submitting}
             >
-              Send Verification Request
+              {submitting ? "Sending..." : "Send Verification Request"}
             </button>
           </div>
         </form>

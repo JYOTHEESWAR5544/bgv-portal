@@ -80,6 +80,18 @@ HR Team`
       data: candidate,
     });
   } catch (error) {
+    // Race-condition safety net: if two submits slip past the earlier
+    // findOne() checks at nearly the same time, Mongo's unique index
+    // is the final guard and throws E11000 instead of a clean message.
+    // Convert that into the same friendly "already exists" response.
+    if (error.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0] || "Field";
+      return res.status(400).json({
+        success: false,
+        message: `${field} already exists`,
+      });
+    }
+
     res.status(500).json({ success: false, message: error.message });
   }
 };
