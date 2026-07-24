@@ -14,7 +14,6 @@ const transporter = nodemailer.createTransport({
   socketTimeout: 30000,
 });
 
-// Verify transporter
 transporter.verify((error, success) => {
   if (error) {
     console.error("❌ Mail Configuration Error:");
@@ -23,3 +22,15 @@ transporter.verify((error, success) => {
     console.log("✅ Mail Server is Ready");
   }
 });
+
+const sendEmail = async (to, subject, text, html) => {
+  return transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to,
+    subject,
+    text,
+    html,
+  });
+};
+
+module.exports = sendEmail;
